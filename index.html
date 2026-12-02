@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joel Taipicaña | Ingeniero de Software &amp; Full-Stack Developer</title>
+  <meta name="description"
+    content="Portafolio profesional de Joel Taipicaña, Ingeniero de Software y Full-Stack Developer especializado en arquitecturas por capas, APIs REST y soluciones digitales centradas en el usuario." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Theme & Intro Pre-init to prevent flash -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('portfolio_theme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('intro-pending');
+      }
+    })();
+  </script>
+
+  <!-- Tailwind CSS CDN & Slate/Crimson Tech Configuration -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            darkBg: '#0B1120',
+            darkCard: '#111827',
+            darkBorder: '#1E293B',
+            darkText: '#F8FAFC',
+            darkMuted: '#94A3B8',
+            darkAccent: '#38BDF8',
+            darkCrimson: '#DC2626',
+            lightBg: '#F8FAFC',
+            lightCard: '#FFFFFF',
+            lightBorder: '#E2E8F0',
+            lightText: '#0F172A',
+            lightMuted: '#475569',
+            lightAccent: '#1E40AF',
+            lightCrimson: '#B91C1C',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body
+  class="bg-lightBg text-lightText dark:bg-darkBg dark:text-darkText antialiased selection:bg-lightAccent dark:selection:bg-darkAccent">
+  <!-- Tech Boot Curtain Intro -->
+  <div id="intro-overlay" class="intro-overlay tech-grid-bg" aria-hidden="true">
+    <div class="flex flex-col items-center gap-5 px-6 text-center select-none">
+      <div class="relative flex h-24 w-24 items-center justify-center">
+        <svg class="h-full w-full" viewBox="0 0 100 100" fill="none">
+          <defs>
+            <linearGradient id="intro-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38BDF8" />
+              <stop offset="100%" stop-color="#DC2626" />
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="2" class="text-lightBorder dark:text-darkBorder" />
+          <circle cx="50" cy="50" r="42" stroke="url(#intro-ring-grad)" stroke-width="3" stroke-linecap="round" class="intro-ring-path" />
+        </svg>
+        <span class="intro-monogram absolute font-mono text-2xl font-bold tracking-tight text-lightText dark:text-darkText">
+          JT
+        </span>
+      </div>
+
+      <div class="space-y-2.5">
+        <p class="font-mono text-xs sm:text-sm tracking-wide text-lightMuted dark:text-darkMuted">
+          <span class="text-lightAccent dark:text-darkAccent">&gt;</span> joel.taipicana <span class="text-lightCrimson dark:text-red-400">--init</span><span class="intro-cursor ml-0.5 inline-block h-3.5 w-1.5 align-middle bg-lightAccent dark:bg-darkAccent"></span>
+        </p>
+        <div class="mx-auto h-0.5 w-44 overflow-hidden rounded-full bg-lightBorder dark:bg-darkBorder">
+          <div class="intro-progress-fill h-full w-full bg-gradient-to-r from-lightAccent via-sky-400 to-lightCrimson dark:from-darkAccent dark:to-darkCrimson"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header / Navbar -->
+  <header
+    class="header-enter sticky top-0 z-40 w-full border-b border-lightBorder dark:border-darkBorder bg-lightCard/85 dark:bg-darkCard/85 backdrop-blur-md transition-colors duration-300">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between gap-4">
+        <!-- Logo / Brand -->
+        <a href="#inicio"
+          class="group inline-flex items-center gap-2.5 font-bold tracking-tight text-lightText dark:text-darkText focus:outline-none">
+          <span
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg font-mono text-sm font-semibold text-lightAccent dark:text-darkAccent transition-colors group-hover:border-lightAccent dark:group-hover:border-darkAccent">
+            JT
+          </span>
+          <span class="hidden sm:inline text-base font-semibold">Joel Taipicaña</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-lightMuted dark:text-darkMuted"
+          aria-label="Navegación principal">
+          <a href="#inicio" class="nav-link hover:text-lightText dark:hover:text-darkText transition-colors"
+            data-i18n="nav.home">Inicio</a>
+          <a href="#sobre-mi" class="nav-link hover:text-lightText dark:hover:text-darkText transition-colors"
+            data-i18n="nav.about">Sobre Mí</a>
+          <a href="#proyectos" class="nav-link hover:text-lightText dark:hover:text-darkText transition-colors"
+            data-i18n="nav.projects">Proyectos</a>
+          <a href="#experiencia" class="nav-link hover:text-lightText dark:hover:text-darkText transition-colors"
+            data-i18n="nav.experience">Experiencia</a>
+          <a href="#skills" class="nav-link hover:text-lightText dark:hover:text-darkText transition-colors"
+            data-i18n="nav.skills">Stack</a>
+          <a href="#certificaciones" class="nav-link hover:text-lightText dark:hover:text-darkText transition-colors"
+            data-i18n="nav.certifications">Certificaciones</a>
+          <a href="#contacto" class="nav-link hover:text-lightText dark:hover:text-darkText transition-colors"
+            data-i18n="nav.contact">Contacto</a>
+        </nav>
+
+        <!-- Controls: Language Switcher, Theme Toggle & Hamburger -->
+        <div class="flex items-center gap-2.5">
+          <!-- Language Toggle ES / EN -->
+          <div
+            class="inline-flex items-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5 text-xs font-semibold"
+            role="group" aria-label="Selector de idioma">
+            <button type="button" id="lang-es-btn" data-lang="es" class="lang-btn rounded-md px-2.5 py-1 transition-all"
+              aria-pressed="true">
+              ES
+            </button>
+            <button type="button" id="lang-en-btn" data-lang="en" class="lang-btn rounded-md px-2.5 py-1 transition-all"
+              aria-pressed="false">
+              EN
+            </button>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button type="button" id="theme-toggle"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg text-lightMuted dark:text-darkMuted hover:text-lightAccent dark:hover:text-darkAccent hover:border-lightAccent dark:hover:border-darkAccent transition-colors"
+            aria-label="Cambiar tema" data-i18n-aria-label="nav.themeAria">
+            <i data-lucide="sun" class="h-4 w-4 hidden dark:block"></i>
+            <i data-lucide="moon" class="h-4 w-4 block dark:hidden"></i>
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button type="button" id="mobile-menu-btn"
+            class="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg text-lightText dark:text-darkText hover:border-lightAccent dark:hover:border-darkAccent transition-colors"
+            aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú"
+            data-i18n-aria-label="nav.menuAria">
+            <i data-lucide="menu" id="menu-icon-open" class="h-5 w-5"></i>
+            <i data-lucide="x" id="menu-icon-close" class="h-5 w-5 hidden"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-menu" class="mobile-menu lg:hidden border-t border-lightBorder/70 dark:border-darkBorder/70"
+        aria-label="Menú móvil">
+        <div class="flex flex-col gap-1 py-3 text-sm font-medium">
+          <a href="#inicio"
+            class="mobile-nav-link rounded-lg px-3 py-2 text-lightMuted dark:text-darkMuted hover:bg-lightBg dark:hover:bg-darkBg hover:text-lightText dark:hover:text-darkText transition-colors"
+            data-i18n="nav.home">Inicio</a>
+          <a href="#sobre-mi"
+            class="mobile-nav-link rounded-lg px-3 py-2 text-lightMuted dark:text-darkMuted hover:bg-lightBg dark:hover:bg-darkBg hover:text-lightText dark:hover:text-darkText transition-colors"
+            data-i18n="nav.about">Sobre Mí</a>
+          <a href="#proyectos"
+            class="mobile-nav-link rounded-lg px-3 py-2 text-lightMuted dark:text-darkMuted hover:bg-lightBg dark:hover:bg-darkBg hover:text-lightText dark:hover:text-darkText transition-colors"
+            data-i18n="nav.projects">Proyectos</a>
+          <a href="#experiencia"
+            class="mobile-nav-link rounded-lg px-3 py-2 text-lightMuted dark:text-darkMuted hover:bg-lightBg dark:hover:bg-darkBg hover:text-lightText dark:hover:text-darkText transition-colors"
+            data-i18n="nav.experience">Experiencia</a>
+          <a href="#skills"
+            class="mobile-nav-link rounded-lg px-3 py-2 text-lightMuted dark:text-darkMuted hover:bg-lightBg dark:hover:bg-darkBg hover:text-lightText dark:hover:text-darkText transition-colors"
+            data-i18n="nav.skills">Stack</a>
+          <a href="#certificaciones"
+            class="mobile-nav-link rounded-lg px-3 py-2 text-lightMuted dark:text-darkMuted hover:bg-lightBg dark:hover:bg-darkBg hover:text-lightText dark:hover:text-darkText transition-colors"
+            data-i18n="nav.certifications">Certificaciones</a>
+          <a href="#contacto"
+            class="mobile-nav-link rounded-lg px-3 py-2 text-lightMuted dark:text-darkMuted hover:bg-lightBg dark:hover:bg-darkBg hover:text-lightText dark:hover:text-darkText transition-colors"
+            data-i18n="nav.contact">Contacto</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="inicio"
+      class="relative overflow-hidden tech-grid-bg border-b border-lightBorder dark:border-darkBorder">
+      <div class="hero-radial-glow hero-glow-enter absolute inset-0 pointer-events-none"></div>
+      <div id="hero-spotlight" class="hero-spotlight pointer-events-none absolute inset-0 hidden lg:block"></div>
+
+      <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24 lg:py-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Hero Text -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div
+              class="hero-enter hero-delay-1 inline-flex items-center gap-2 rounded-full border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-3.5 py-1.5 text-xs sm:text-sm font-medium text-lightAccent dark:text-darkAccent shadow-sm">
+              <span class="h-2 w-2 rounded-full bg-lightCrimson dark:bg-darkCrimson animate-pulse"></span>
+              <span data-i18n="hero.role">Ingeniero de Software • Full-Stack Developer</span>
+            </div>
+
+            <h1
+              class="hero-enter hero-delay-2 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-lightText dark:text-darkText leading-[1.1]">
+              Joel Taipicaña
+            </h1>
+
+            <p class="hero-enter hero-delay-3 mx-auto lg:mx-0 max-w-2xl text-base sm:text-lg text-lightMuted dark:text-darkMuted leading-relaxed"
+              data-i18n="hero.summary">
+              Especializado en arquitecturas por capas, desarrollo full-stack y soluciones digitales centradas en el
+              usuario.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="hero-enter hero-delay-4 flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+              <a href="#proyectos"
+                class="btn-primary-crimson inline-flex items-center gap-2 rounded-xl bg-lightCrimson dark:bg-darkCrimson px-6 py-3 text-sm font-semibold text-white shadow-sm hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-lightCrimson dark:focus:ring-darkCrimson focus:ring-offset-2 focus:ring-offset-lightBg dark:focus:ring-offset-darkBg">
+                <span data-i18n="hero.ctaProjects">Ver Proyectos</span>
+                <i data-lucide="arrow-down-right" class="h-4 w-4"></i>
+              </a>
+
+              <a href="assets/Joel_Taipicaña_CV_ES_EN.pdf" download
+                class="inline-flex items-center gap-2 rounded-xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-6 py-3 text-sm font-semibold text-lightText dark:text-darkText hover:border-lightAccent dark:hover:border-darkAccent hover:text-lightAccent dark:hover:text-darkAccent transition-colors">
+                <i data-lucide="file-down" class="h-4 w-4"></i>
+                <span data-i18n="hero.ctaCv">Descargar CV</span>
+              </a>
+            </div>
+
+            <!-- Social Links -->
+            <div class="hero-enter hero-delay-5 flex items-center justify-center lg:justify-start gap-3 pt-3">
+              <a href="https://www.linkedin.com/in/joel-taipica%C3%B1a-dev/" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-3.5 py-2 text-xs sm:text-sm font-medium text-lightMuted dark:text-darkMuted hover:border-lightAccent dark:hover:border-darkAccent hover:text-lightAccent dark:hover:text-darkAccent transition-colors"
+                aria-label="LinkedIn">
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+
+              <a href="https://github.com/Joel845gg" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-3.5 py-2 text-xs sm:text-sm font-medium text-lightMuted dark:text-darkMuted hover:border-lightAccent dark:hover:border-darkAccent hover:text-lightAccent dark:hover:text-darkAccent transition-colors"
+                aria-label="GitHub">
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Profile Photo Circular Frame -->
+          <div class="hero-avatar-enter lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="profile-ring relative h-60 w-60 sm:h-72 sm:w-72 rounded-full p-1.5">
+              <div
+                class="relative z-10 h-full w-full overflow-hidden rounded-full border-4 border-lightCard dark:border-darkCard bg-lightCard dark:bg-darkCard shadow-xl">
+                <img
+                  id="profile-photo"
+                  src="assets/foto-perfil.jpeg"
+                  alt="Fotografía de perfil de Joel Taipicaña"
+                  class="h-full w-full object-cover object-[center_12%] transition-transform duration-500 hover:scale-105"
+                />
+                <!-- Fallback en caso de que la imagen no cargue -->
+                <div id="profile-fallback"
+                  class="hidden h-full w-full flex-col items-center justify-center bg-gradient-to-br from-lightBg via-lightCard to-lightBorder/50 dark:from-darkBg dark:via-darkCard dark:to-darkBorder/60 text-center p-6">
+                  <span
+                    class="font-mono text-5xl font-bold tracking-tight text-lightAccent dark:text-darkAccent">JT</span>
+                  <span
+                    class="mt-2 text-xs font-medium uppercase tracking-widest text-lightMuted dark:text-darkMuted">Software
+                    Engineer</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SOBRE MÍ -->
+    <section id="sobre-mi" class="py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-10">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-lightText dark:text-darkText"
+            data-i18n="about.title">
+            Sobre Mí
+          </h2>
+          <div class="mt-3 h-1 w-12 rounded-full bg-lightAccent dark:bg-darkAccent"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Two Paragraphs -->
+          <div
+            class="reveal lg:col-span-7 flex flex-col justify-center rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-6 sm:p-8 space-y-5 shadow-sm">
+            <p class="text-base sm:text-lg leading-relaxed text-lightMuted dark:text-darkMuted" data-i18n="about.p1">
+              Soy graduado en Ingeniería de Software por la Universidad de las Fuerzas Armadas - ESPE (2021-2026), con
+              una sólida base en el diseño e implementación de aplicaciones web escalables bajo arquitecturas por capas
+              y buenas prácticas de ingeniería.
+            </p>
+            <p class="text-base sm:text-lg leading-relaxed text-lightMuted dark:text-darkMuted" data-i18n="about.p2">
+              Mi enfoque combina código limpio, metodologías de Design Thinking centradas en las personas, desarrollo de
+              APIs REST robustas y estándares de seguridad web para entregar productos confiables, mantenibles y con una
+              experiencia de usuario cuidada.
+            </p>
+          </div>
+
+          <!-- Lateral Block: Más allá del código -->
+          <aside
+            class="reveal lg:col-span-5 flex flex-col justify-between rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-6 sm:p-8 shadow-sm">
+            <h3 class="text-lg font-bold tracking-tight text-lightText dark:text-darkText mb-5"
+              data-i18n="about.beyondTitle">
+              Más allá del código
+            </h3>
+
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 flex-1">
+              <li
+                class="group flex flex-col justify-between gap-3 rounded-xl bg-lightBg dark:bg-darkBg/70 p-4 border border-lightBorder/50 dark:border-darkBorder/60 transition-colors hover:border-lightAccent/60 dark:hover:border-darkAccent/60">
+                <span
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-lightAccent/10 dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14.4 14.4 9.6 9.6" />
+                    <path
+                      d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.828 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z" />
+                    <path d="m21.5 21.5-1.4-1.4" />
+                    <path d="M3.9 3.9 2.5 2.5" />
+                    <path
+                      d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z" />
+                  </svg>
+                </span>
+                <span class="text-sm font-semibold leading-snug text-lightText dark:text-darkText"
+                  data-i18n="about.interest1">
+                  Entrenamiento físico y running
+                </span>
+              </li>
+
+              <li
+                class="group flex flex-col justify-between gap-3 rounded-xl bg-lightBg dark:bg-darkBg/70 p-4 border border-lightBorder/50 dark:border-darkBorder/60 transition-colors hover:border-lightAccent/60 dark:hover:border-darkAccent/60">
+                <span
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-lightAccent/10 dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent">
+                  <i data-lucide="mountain" class="h-4 w-4"></i>
+                </span>
+                <span class="text-sm font-semibold leading-snug text-lightText dark:text-darkText"
+                  data-i18n="about.interest2">
+                  Montañismo y senderismo
+                </span>
+              </li>
+
+              <li
+                class="group flex flex-col justify-between gap-3 rounded-xl bg-lightBg dark:bg-darkBg/70 p-4 border border-lightBorder/50 dark:border-darkBorder/60 transition-colors hover:border-lightAccent/60 dark:hover:border-darkAccent/60">
+                <span
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-lightAccent/10 dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" />
+                    <path d="m14.5 12.5 2-2" />
+                    <path d="m11.5 9.5 2-2" />
+                    <path d="m8.5 6.5 2-2" />
+                    <path d="m17.5 15.5 2-2" />
+                  </svg>
+                </span>
+                <span class="text-sm font-semibold leading-snug text-lightText dark:text-darkText"
+                  data-i18n="about.interest3">
+                  Diseño y arquitectura
+                </span>
+              </li>
+
+              <li
+                class="group flex flex-col justify-between gap-3 rounded-xl bg-lightBg dark:bg-darkBg/70 p-4 border border-lightBorder/50 dark:border-darkBorder/60 transition-colors hover:border-lightAccent/60 dark:hover:border-darkAccent/60">
+                <span
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-lightAccent/10 dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent">
+                  <i data-lucide="languages" class="h-4 w-4"></i>
+                </span>
+                <span class="text-sm font-semibold leading-snug text-lightText dark:text-darkText"
+                  data-i18n="about.interest4">
+                  Aprendizaje de idiomas
+                </span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROYECTOS DESTACADOS -->
+    <section id="proyectos"
+      class="py-20 sm:py-24 border-t border-lightBorder dark:border-darkBorder bg-lightCard/40 dark:bg-darkCard/25">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-lightText dark:text-darkText"
+              data-i18n="projects.title">
+              Proyectos Destacados
+            </h2>
+            <div class="mt-3 h-1 w-12 rounded-full bg-lightAccent dark:bg-darkAccent"></div>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div
+            class="inline-flex flex-wrap items-center gap-2 rounded-xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-1.5"
+            role="group" aria-label="Filtrar proyectos">
+            <button type="button" data-filter="all"
+              class="filter-btn rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-all"
+              data-i18n="projects.filterAll">
+              Todos
+            </button>
+            <button type="button" data-filter="fullstack"
+              class="filter-btn rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-all"
+              data-i18n="projects.filterFullstack">
+              Full-Stack
+            </button>
+            <button type="button" data-filter="backend"
+              class="filter-btn rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-all"
+              data-i18n="projects.filterBackend">
+              Backend / APIs
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Proyecto 1 -->
+          <article
+            class="project-card interactive-card reveal group flex flex-col justify-between rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-6 cursor-pointer"
+            data-category="fullstack" data-project-id="cognitive" tabindex="0" role="button"
+            aria-label="Ver detalles de Plataforma Web de Estimulación Cognitiva">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-md bg-lightAccent/10 dark:bg-darkAccent/10 px-2.5 py-1 font-mono text-xs font-medium text-lightAccent dark:text-darkAccent">
+                  Full-Stack
+                </span>
+                <span class="font-mono text-xs text-lightMuted dark:text-darkMuted">ESPE • 2025</span>
+              </div>
+
+              <!-- Visual Header Accent -->
+              <div
+                class="mb-5 flex items-center gap-3 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg dark:bg-darkBg p-4">
+                <span
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-lightAccent/10 dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent">
+                  <i data-lucide="brain-circuit" class="h-5 w-5"></i>
+                </span>
+                <div>
+                  <p class="text-xs font-medium text-lightMuted dark:text-darkMuted" data-i18n="projects.p1.subtitle">
+                    Proyecto de Titulación
+                  </p>
+                  <p class="text-xs font-mono text-lightAccent dark:text-darkAccent">SUS &amp; Design Thinking</p>
+                </div>
+              </div>
+
+              <h3
+                class="text-xl font-bold text-lightText dark:text-darkText group-hover:text-lightAccent dark:group-hover:text-darkAccent transition-colors"
+                data-i18n="projects.p1.title">
+                Plataforma Web de Estimulación Cognitiva
+              </h3>
+
+              <p class="mt-3 text-sm leading-relaxed text-lightMuted dark:text-darkMuted"
+                data-i18n="projects.p1.summary">
+                Juegos interactivos de memoria, atención y razonamiento; arquitectura por capas, métricas de desempeño y
+                evaluación de usabilidad con método SUS y Design Thinking.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-lightBorder/70 dark:border-darkBorder/70 space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span
+                  class="rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 py-1 font-mono text-[11px] text-lightMuted dark:text-darkMuted">Layered
+                  Arch</span>
+                <span
+                  class="rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 py-1 font-mono text-[11px] text-lightMuted dark:text-darkMuted">REST
+                  API</span>
+                <span
+                  class="rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 py-1 font-mono text-[11px] text-lightMuted dark:text-darkMuted">SUS
+                  Eval</span>
+              </div>
+
+              <div
+                class="flex items-center justify-between text-xs font-semibold text-lightAccent dark:text-darkAccent">
+                <span data-i18n="projects.viewDetails">Ver detalles técnicos</span>
+                <i data-lucide="arrow-up-right"
+                  class="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 2 -->
+          <article
+            class="project-card interactive-card reveal group flex flex-col justify-between rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-6 cursor-pointer"
+            data-category="fullstack backend" data-project-id="asodat" tabindex="0" role="button"
+            aria-label="Ver detalles de Sistema Web de Gestión de Socios">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-md bg-lightAccent/10 dark:bg-darkAccent/10 px-2.5 py-1 font-mono text-xs font-medium text-lightAccent dark:text-darkAccent">
+                  Full-Stack
+                </span>
+                <span class="font-mono text-xs text-lightMuted dark:text-darkMuted">ASODAT • 2024-2025</span>
+              </div>
+
+              <div
+                class="mb-5 flex items-center gap-3 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg dark:bg-darkBg p-4">
+                <span
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-lightAccent/10 dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent">
+                  <i data-lucide="shield-check" class="h-5 w-5"></i>
+                </span>
+                <div>
+                  <p class="text-xs font-medium text-lightMuted dark:text-darkMuted" data-i18n="projects.p2.subtitle">
+                    ASODAT - ESPE
+                  </p>
+                  <p class="text-xs font-mono text-lightAccent dark:text-darkAccent">RBAC &amp; Web Security</p>
+                </div>
+              </div>
+
+              <h3
+                class="text-xl font-bold text-lightText dark:text-darkText group-hover:text-lightAccent dark:group-hover:text-darkAccent transition-colors"
+                data-i18n="projects.p2.title">
+                Sistema Web de Gestión de Socios
+              </h3>
+
+              <p class="mt-3 text-sm leading-relaxed text-lightMuted dark:text-darkMuted"
+                data-i18n="projects.p2.summary">
+                Registro, login, recuperación de contraseña, CRUD completo, panel administrativo por roles, validación
+                de cédula ecuatoriana y manejo seguro de sesiones.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-lightBorder/70 dark:border-darkBorder/70 space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span
+                  class="rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 py-1 font-mono text-[11px] text-lightMuted dark:text-darkMuted">Auth
+                  &amp; RBAC</span>
+                <span
+                  class="rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 py-1 font-mono text-[11px] text-lightMuted dark:text-darkMuted">CRUD</span>
+                <span
+                  class="rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 py-1 font-mono text-[11px] text-lightMuted dark:text-darkMuted">SQL</span>
+              </div>
+
+              <div
+                class="flex items-center justify-between text-xs font-semibold text-lightAccent dark:text-darkAccent">
+                <span data-i18n="projects.viewDetails">Ver detalles técnicos</span>
+                <i data-lucide="arrow-up-right"
+                  class="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 3 -->
+          <article
+            class="project-card interactive-card reveal group flex flex-col justify-between rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-6 cursor-pointer"
+            data-category="backend" data-project-id="connecta" tabindex="0" role="button"
+            aria-label="Ver detalles de Módulo Factura en Línea & APIs">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-md bg-lightCrimson/10 dark:bg-darkCrimson/15 px-2.5 py-1 font-mono text-xs font-medium text-lightCrimson dark:text-red-400">
+                  Backend / APIs
+                </span>
+                <span class="font-mono text-xs text-lightMuted dark:text-darkMuted">ConnectaServices</span>
+              </div>
+
+              <div
+                class="mb-5 flex items-center gap-3 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg dark:bg-darkBg p-4">
+                <span
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-lightAccent/10 dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent">
+                  <i data-lucide="server-cog" class="h-5 w-5"></i>
+                </span>
+                <div>
+                  <p class="text-xs font-medium text-lightMuted dark:text-darkMuted" data-i18n="projects.p3.subtitle">
+                    ConnectaServices
+                  </p>
+                  <p class="text-xs font-mono text-lightAccent dark:text-darkAccent">REST &amp; Tokenization</p>
+                </div>
+              </div>
+
+              <h3
+                class="text-xl font-bold text-lightText dark:text-darkText group-hover:text-lightAccent dark:group-hover:text-darkAccent transition-colors"
+                data-i18n="projects.p3.title">
+                Módulo Factura en Línea &amp; APIs
+              </h3>
+
+              <p class="mt-3 text-sm leading-relaxed text-lightMuted dark:text-darkMuted"
+                data-i18n="projects.p3.summary">
+                Interfaces en Ext JS, lógica backend en PHP, integración mediante APIs REST y procesos de tokenización
+                de pagos.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-lightBorder/70 dark:border-darkBorder/70 space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span
+                  class="rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 py-1 font-mono text-[11px] text-lightMuted dark:text-darkMuted">Ext
+                  JS</span>
+                <span
+                  class="rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 py-1 font-mono text-[11px] text-lightMuted dark:text-darkMuted">PHP</span>
+                <span
+                  class="rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 py-1 font-mono text-[11px] text-lightMuted dark:text-darkMuted">REST
+                  APIs</span>
+              </div>
+
+              <div
+                class="flex items-center justify-between text-xs font-semibold text-lightAccent dark:text-darkAccent">
+                <span data-i18n="projects.viewDetails">Ver detalles técnicos</span>
+                <i data-lucide="arrow-up-right"
+                  class="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXPERIENCIA Y EDUCACIÓN -->
+    <section id="experiencia" class="py-20 sm:py-24 border-t border-lightBorder dark:border-darkBorder">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-12">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-lightText dark:text-darkText"
+            data-i18n="experience.title">
+            Experiencia y Educación
+          </h2>
+          <div class="mt-3 h-1 w-12 rounded-full bg-lightAccent dark:bg-darkAccent"></div>
+        </div>
+
+        <!-- Vertical Timeline -->
+        <div class="relative pl-7 sm:pl-9 border-l-2 border-lightBorder dark:border-darkBorder space-y-8">
+          <!-- Item 1: ESPE -->
+          <div class="timeline-item reveal relative">
+            <span
+              class="timeline-dot absolute -left-[35px] sm:-left-[43px] top-6 h-4 w-4 rounded-full border-2 border-lightAccent dark:border-darkAccent bg-lightBg dark:bg-darkBg"></span>
+            <div
+              class="interactive-card rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-6 sm:p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <span
+                  class="inline-flex w-fit items-center gap-1.5 rounded-md bg-lightAccent/10 dark:bg-darkAccent/10 px-2.5 py-1 font-mono text-xs font-semibold text-lightAccent dark:text-darkAccent">
+                  <i data-lucide="graduation-cap" class="h-3.5 w-3.5"></i>
+                  <span data-i18n="experience.e1.badge">Educación</span>
+                </span>
+                <span class="font-mono text-xs font-medium text-lightMuted dark:text-darkMuted">2021 - 2026</span>
+              </div>
+              <h3 class="text-xl font-bold text-lightText dark:text-darkText" data-i18n="experience.e1.title">
+                Ingeniería de Software
+              </h3>
+              <p class="mt-1 text-sm font-semibold text-lightAccent dark:text-darkAccent" data-i18n="experience.e1.org">
+                Universidad de las Fuerzas Armadas - ESPE
+              </p>
+              <p class="mt-3 text-sm leading-relaxed text-lightMuted dark:text-darkMuted"
+                data-i18n="experience.e1.desc">
+                Formación integral en arquitectura de software, ingeniería de requisitos, bases de datos relacionales,
+                seguridad informática, desarrollo web full-stack y metodologías ágiles.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2: ASODAT -->
+          <div class="timeline-item reveal relative">
+            <span
+              class="timeline-dot absolute -left-[35px] sm:-left-[43px] top-6 h-4 w-4 rounded-full border-2 border-lightCrimson dark:border-darkCrimson bg-lightBg dark:bg-darkBg"></span>
+            <div
+              class="interactive-card rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-6 sm:p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <span
+                  class="inline-flex w-fit items-center gap-1.5 rounded-md bg-lightCrimson/10 dark:bg-darkCrimson/15 px-2.5 py-1 font-mono text-xs font-semibold text-lightCrimson dark:text-red-400">
+                  <i data-lucide="briefcase" class="h-3.5 w-3.5"></i>
+                  <span data-i18n="experience.e2.badge">Experiencia</span>
+                </span>
+                <span class="font-mono text-xs font-medium text-lightMuted dark:text-darkMuted">2024 - 2025</span>
+              </div>
+              <h3 class="text-xl font-bold text-lightText dark:text-darkText" data-i18n="experience.e2.title">
+                Desarrollador Web (Prácticas Preprofesionales)
+              </h3>
+              <p class="mt-1 text-sm font-semibold text-lightAccent dark:text-darkAccent">
+                ASODAT — ESPE
+              </p>
+              <p class="mt-3 text-sm leading-relaxed text-lightMuted dark:text-darkMuted"
+                data-i18n="experience.e2.desc">
+                Diseño e implementación del Sistema Web de Gestión de Socios con autenticación segura, control de acceso
+                basado en roles, recuperación de credenciales, validación de cédula ecuatoriana y operaciones CRUD
+                completas.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3: ConnectaServices -->
+          <div class="timeline-item reveal relative">
+            <span
+              class="timeline-dot absolute -left-[35px] sm:-left-[43px] top-6 h-4 w-4 rounded-full border-2 border-lightAccent dark:border-darkAccent bg-lightBg dark:bg-darkBg"></span>
+            <div
+              class="interactive-card rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-6 sm:p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <span
+                  class="inline-flex w-fit items-center gap-1.5 rounded-md bg-lightCrimson/10 dark:bg-darkCrimson/15 px-2.5 py-1 font-mono text-xs font-semibold text-lightCrimson dark:text-red-400">
+                  <i data-lucide="briefcase" class="h-3.5 w-3.5"></i>
+                  <span data-i18n="experience.e3.badge">Experiencia</span>
+                </span>
+                <span class="font-mono text-xs font-medium text-lightMuted dark:text-darkMuted"
+                  data-i18n="experience.e3.duration">3 meses</span>
+              </div>
+              <h3 class="text-xl font-bold text-lightText dark:text-darkText" data-i18n="experience.e3.title">
+                Pasante de Desarrollo de Software
+              </h3>
+              <p class="mt-1 text-sm font-semibold text-lightAccent dark:text-darkAccent">
+                ConnectaServices
+              </p>
+              <p class="mt-3 text-sm leading-relaxed text-lightMuted dark:text-darkMuted"
+                data-i18n="experience.e3.desc">
+                Desarrollo de funcionalidades en el módulo de Factura en Línea utilizando Ext JS en el frontend y PHP en
+                el backend, integrando servicios externos vía APIs REST y flujos de tokenización de pagos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. STACK TECNOLÓGICO -->
+    <section id="skills"
+      class="py-20 sm:py-24 border-t border-lightBorder dark:border-darkBorder bg-lightCard/40 dark:bg-darkCard/25">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-12">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-lightText dark:text-darkText"
+            data-i18n="skills.title">
+            Stack Tecnológico
+          </h2>
+          <div class="mt-3 h-1 w-12 rounded-full bg-lightAccent dark:bg-darkAccent"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Lenguajes -->
+          <div
+            class="interactive-card reveal rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-6 sm:p-7">
+            <div class="flex items-center gap-3 mb-5">
+              <span
+                class="flex h-10 w-10 items-center justify-center rounded-xl bg-lightAccent/10 dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent">
+                <i data-lucide="code-2" class="h-5 w-5"></i>
+              </span>
+              <h3 class="text-lg font-bold text-lightText dark:text-darkText" data-i18n="skills.cat1">
+                Lenguajes
+              </h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">Java</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">JavaScript
+                / TypeScript</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">PHP</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">Python</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">C#</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">SQL</span>
+            </div>
+          </div>
+
+          <!-- Frontend -->
+          <div
+            class="interactive-card reveal rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-6 sm:p-7">
+            <div class="flex items-center gap-3 mb-5">
+              <span
+                class="flex h-10 w-10 items-center justify-center rounded-xl bg-lightAccent/10 dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent">
+                <i data-lucide="layout-template" class="h-5 w-5"></i>
+              </span>
+              <h3 class="text-lg font-bold text-lightText dark:text-darkText" data-i18n="skills.cat2">
+                Frontend
+              </h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">React</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">Next.js</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">Angular</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">Vue.js</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">Ext
+                JS</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">Tailwind
+                CSS</span>
+            </div>
+          </div>
+
+          <!-- Backend -->
+          <div
+            class="interactive-card reveal rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-6 sm:p-7">
+            <div class="flex items-center gap-3 mb-5">
+              <span
+                class="flex h-10 w-10 items-center justify-center rounded-xl bg-lightAccent/10 dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent">
+                <i data-lucide="server" class="h-5 w-5"></i>
+              </span>
+              <h3 class="text-lg font-bold text-lightText dark:text-darkText" data-i18n="skills.cat3">
+                Backend
+              </h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">Node.js</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">Spring
+                Boot</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">Django</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">Flask</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">.NET</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">REST
+                APIs</span>
+            </div>
+          </div>
+
+          <!-- Arquitectura & Herramientas -->
+          <div
+            class="interactive-card reveal rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-6 sm:p-7">
+            <div class="flex items-center gap-3 mb-5">
+              <span
+                class="flex h-10 w-10 items-center justify-center rounded-xl bg-lightAccent/10 dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent">
+                <i data-lucide="layers" class="h-5 w-5"></i>
+              </span>
+              <h3 class="text-lg font-bold text-lightText dark:text-darkText" data-i18n="skills.cat4">
+                Arquitectura &amp; Herramientas
+              </h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">MySQL</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">PostgreSQL</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">Git
+                &amp; GitHub</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText"
+                data-i18n="skills.layered">Arquitectura por capas</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText"
+                data-i18n="skills.security">Seguridad Web</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText">Design
+                Thinking</span>
+              <span
+                class="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-1.5 font-mono text-xs font-medium text-lightText dark:text-darkText"
+                data-i18n="skills.agile">Metodologías Ágiles</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CERTIFICACIONES Y FORMACIÓN -->
+    <section id="certificaciones" class="py-20 sm:py-24 border-t border-lightBorder dark:border-darkBorder">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-12">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-lightText dark:text-darkText"
+            data-i18n="certs.title">
+            Certificaciones y Formación
+          </h2>
+          <div class="mt-3 h-1 w-12 rounded-full bg-lightAccent dark:bg-darkAccent"></div>
+        </div>
+
+        <!-- Grid modular: duplica cualquier <article> para agregar nuevas certificaciones o hackathons -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Certificación 1 -->
+          <article
+            class="cert-card interactive-card reveal group rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-6 sm:p-7 flex flex-col justify-between cursor-pointer"
+            data-cert-id="cybersecurity" tabindex="0" role="button"
+            aria-label="Ver certificado de Ciberseguridad y Hacking Ético">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-md bg-lightCrimson/10 dark:bg-darkCrimson/15 px-2.5 py-1 font-mono text-xs font-medium text-lightCrimson dark:text-red-400">
+                  <i data-lucide="shield-check" class="h-3.5 w-3.5"></i>
+                  <span data-i18n="certs.c2.type">Curso / Certificación</span>
+                </span>
+                <span class="font-mono text-xs text-lightMuted dark:text-darkMuted">BIG school • 10/04/2026</span>
+              </div>
+              <h3
+                class="text-lg sm:text-xl font-bold text-lightText dark:text-darkText group-hover:text-lightAccent dark:group-hover:text-darkAccent transition-colors"
+                data-i18n="certs.c2.title">
+                Ciberseguridad y Hacking Ético
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-lightMuted dark:text-darkMuted" data-i18n="certs.c2.desc">
+                Jornadas de formación (6 horas) enfocadas en técnicas de detección de vulnerabilidades, análisis de
+                riesgos y defensa digital aplicada.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-lightBorder/70 dark:border-darkBorder/70 space-y-4">
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 py-1 font-mono text-[11px] text-lightMuted dark:text-darkMuted"
+                  data-i18n="certs.c2.tag1">Ciberseguridad</span>
+                <span
+                  class="rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 py-1 font-mono text-[11px] text-lightMuted dark:text-darkMuted"
+                  data-i18n="certs.c2.tag2">Hacking Ético</span>
+                <span
+                  class="rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 py-1 font-mono text-[11px] text-lightMuted dark:text-darkMuted"
+                  data-i18n="certs.c2.tag3">Defensa Digital</span>
+              </div>
+              <div
+                class="flex items-center justify-between text-xs font-semibold text-lightAccent dark:text-darkAccent">
+                <span data-i18n="certs.viewCertificate">Ver certificado</span>
+                <i data-lucide="arrow-up-right"
+                  class="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+              </div>
+            </div>
+          </article>
+
+          <!-- Certificación 2 -->
+          <article
+            class="cert-card interactive-card reveal group rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-6 sm:p-7 flex flex-col justify-between cursor-pointer"
+            data-cert-id="python" tabindex="0" role="button"
+            aria-label="Ver certificado de Python & Backend Engineering">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-md bg-lightAccent/10 dark:bg-darkAccent/10 px-2.5 py-1 font-mono text-xs font-medium text-lightAccent dark:text-darkAccent">
+                  <i data-lucide="award" class="h-3.5 w-3.5"></i>
+                  <span data-i18n="certs.c1.type">Bootcamp / Programa</span>
+                </span>
+                <span class="font-mono text-xs text-lightMuted dark:text-darkMuted">Anyone AI / Daxus LATAM</span>
+              </div>
+              <h3
+                class="text-lg sm:text-xl font-bold text-lightText dark:text-darkText group-hover:text-lightAccent dark:group-hover:text-darkAccent transition-colors"
+                data-i18n="certs.c1.title">
+                Python &amp; Backend Engineering
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-lightMuted dark:text-darkMuted" data-i18n="certs.c1.desc">
+                Formación intensiva enfocada en desarrollo backend con Python, diseño de APIs, estructuración de
+                servicios y buenas prácticas de ingeniería de datos y software.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-lightBorder/70 dark:border-darkBorder/70 space-y-4">
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 py-1 font-mono text-[11px] text-lightMuted dark:text-darkMuted">Python</span>
+                <span
+                  class="rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 py-1 font-mono text-[11px] text-lightMuted dark:text-darkMuted">Backend</span>
+                <span
+                  class="rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 py-1 font-mono text-[11px] text-lightMuted dark:text-darkMuted">APIs</span>
+              </div>
+              <div
+                class="flex items-center justify-between text-xs font-semibold text-lightAccent dark:text-darkAccent">
+                <span data-i18n="certs.viewCertificate">Ver certificado</span>
+                <i data-lucide="arrow-up-right"
+                  class="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+              </div>
+            </div>
+          </article>
+
+          <!--
+          ==================================================================
+          PLANTILLA FÁCIL DE DUPLICAR PARA NUEVAS CERTIFICACIONES:
+          Copia y pega este bloque <article>, quita los comentarios HTML
+          y cambia el título, institución, descripción y etiquetas.
+          ==================================================================
+          <article class="interactive-card reveal rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="inline-flex items-center gap-1.5 rounded-md bg-lightAccent/10 dark:bg-darkAccent/10 px-2.5 py-1 font-mono text-xs font-medium text-lightAccent dark:text-darkAccent">
+                  <i data-lucide="award" class="h-3.5 w-3.5"></i>
+                  <span>Curso Complementario</span>
+                </span>
+                <span class="font-mono text-xs text-lightMuted dark:text-darkMuted">Institución / Año</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-lightText dark:text-darkText">
+                Nombre del Curso o Certificación
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-lightMuted dark:text-darkMuted">
+                Breve descripción de las habilidades y tecnologías aplicadas.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-lightBorder/70 dark:border-darkBorder/70 flex flex-wrap gap-2">
+              <span class="rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 py-1 font-mono text-[11px] text-lightMuted dark:text-darkMuted">Tag 1</span>
+              <span class="rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 py-1 font-mono text-[11px] text-lightMuted dark:text-darkMuted">Tag 2</span>
+            </div>
+          </article>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACTO -->
+    <section id="contacto"
+      class="py-20 sm:py-24 border-t border-lightBorder dark:border-darkBorder bg-lightCard/40 dark:bg-darkCard/25">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-12">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-lightText dark:text-darkText"
+            data-i18n="contact.title">
+            Contacto
+          </h2>
+          <div class="mt-3 h-1 w-12 rounded-full bg-lightAccent dark:bg-darkAccent"></div>
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-lightMuted dark:text-darkMuted"
+            data-i18n="contact.subtitle">
+            Abierto a oportunidades laborales en ingeniería de software y desarrollo full-stack. Quedo a su disposición
+            para coordinar una entrevista o ampliar información sobre mi perfil.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Canal WhatsApp -->
+          <div
+            class="interactive-card reveal flex flex-col justify-between rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-6 sm:p-8 space-y-6">
+            <div class="space-y-3">
+              <div class="flex items-center gap-3">
+                <span
+                  class="flex h-10 w-10 items-center justify-center rounded-xl bg-lightCrimson/10 dark:bg-darkCrimson/15 text-lightCrimson dark:text-red-400">
+                  <i data-lucide="message-circle" class="h-5 w-5"></i>
+                </span>
+                <h3 class="text-lg font-bold text-lightText dark:text-darkText" data-i18n="contact.whatsappTitle">
+                  WhatsApp
+                </h3>
+              </div>
+              <p class="text-sm leading-relaxed text-lightMuted dark:text-darkMuted" data-i18n="contact.whatsappDesc">
+                Canal directo para coordinar entrevistas, procesos de selección o consultas rápidas.
+              </p>
+            </div>
+
+            <a href="https://wa.me/593958718430" target="_blank" rel="noopener noreferrer"
+              class="btn-primary-crimson flex w-full items-center justify-center gap-2.5 rounded-xl bg-lightCrimson dark:bg-darkCrimson px-5 py-3.5 text-sm font-semibold text-white shadow-sm">
+              <i data-lucide="message-circle" class="h-4 w-4"></i>
+              <span data-i18n="contact.whatsappBtn">Escribir por WhatsApp</span>
+            </a>
+          </div>
+
+          <!-- Canal Correo Electrónico -->
+          <div
+            class="interactive-card reveal flex flex-col justify-between rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-6 sm:p-8 space-y-6">
+            <div class="space-y-3">
+              <div class="flex items-center gap-3">
+                <span
+                  class="flex h-10 w-10 items-center justify-center rounded-xl bg-lightAccent/10 dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent">
+                  <i data-lucide="mail" class="h-5 w-5"></i>
+                </span>
+                <h3 class="text-lg font-bold text-lightText dark:text-darkText" data-i18n="contact.emailLabel">
+                  Correo electrónico
+                </h3>
+              </div>
+              <p class="text-sm leading-relaxed text-lightMuted dark:text-darkMuted" data-i18n="contact.emailDesc">
+                Disponible para recibir propuestas laborales, requerimientos o invitaciones a entrevistas.
+              </p>
+              <a href="mailto:joeltaipicanaro@gmail.com"
+                class="inline-block font-mono text-sm font-semibold text-lightAccent dark:text-darkAccent hover:underline break-all">
+                joeltaipicanaro@gmail.com
+              </a>
+            </div>
+
+            <button type="button" id="copy-email-btn"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-5 py-3.5 text-sm font-semibold text-lightText dark:text-darkText hover:border-lightAccent dark:hover:border-darkAccent hover:text-lightAccent dark:hover:text-darkAccent transition-colors">
+              <i data-lucide="copy" id="copy-icon" class="h-4 w-4"></i>
+              <i data-lucide="check" id="copied-icon" class="h-4 w-4 hidden text-emerald-500"></i>
+              <span id="copy-email-text" data-i18n="contact.copyBtn">Copiar correo</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="border-t border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg py-8">
+    <div
+      class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-lightMuted dark:text-darkMuted">
+      <p>
+        &copy; 2026 Joel Taipicaña. <span data-i18n="footer.rights">Todos los derechos reservados.</span>
+      </p>
+      <a href="#inicio"
+        class="inline-flex items-center gap-1.5 font-medium text-lightMuted dark:text-darkMuted hover:text-lightAccent dark:hover:text-darkAccent transition-colors">
+        <span data-i18n="footer.backToTop">Volver arriba</span>
+        <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Project Technical Details Modal -->
+  <div id="project-modal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
+    role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div id="modal-panel"
+      class="modal-panel relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-6 sm:p-8 shadow-2xl">
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-4 border-b border-lightBorder dark:border-darkBorder pb-5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="modal-category"
+              class="rounded-md bg-lightAccent/10 dark:bg-darkAccent/10 px-2.5 py-1 font-mono text-xs font-semibold text-lightAccent dark:text-darkAccent"></span>
+            <span id="modal-period" class="font-mono text-xs text-lightMuted dark:text-darkMuted"></span>
+          </div>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-lightText dark:text-darkText"></h3>
+        </div>
+
+        <button type="button" id="modal-close-btn"
+          class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg text-lightMuted dark:text-darkMuted hover:border-lightAccent dark:hover:border-darkAccent hover:text-lightText dark:hover:text-darkText transition-colors"
+          aria-label="Cerrar modal">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="mt-6 space-y-6">
+        <!-- Capturas / Visual Preview Block -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-lightAccent dark:text-darkAccent mb-3"
+            data-i18n="modal.previewLabel">
+            Vista Técnica &amp; Módulos
+          </h4>
+          <div id="modal-preview"
+            class="rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-4 sm:p-5">
+            <!-- Populated dynamically by script.js -->
+          </div>
+        </div>
+
+        <!-- Role & Architecture -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/60 dark:bg-darkBg/60 p-4">
+            <h4
+              class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-lightAccent dark:text-darkAccent mb-2">
+              <i data-lucide="user-check" class="h-4 w-4"></i>
+              <span data-i18n="modal.roleLabel">Rol</span>
+            </h4>
+            <p id="modal-role" class="text-sm leading-relaxed text-lightMuted dark:text-darkMuted"></p>
+          </div>
+
+          <div class="rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/60 dark:bg-darkBg/60 p-4">
+            <h4
+              class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-lightAccent dark:text-darkAccent mb-2">
+              <i data-lucide="cpu" class="h-4 w-4"></i>
+              <span data-i18n="modal.archLabel">Arquitectura</span>
+            </h4>
+            <p id="modal-architecture" class="text-sm leading-relaxed text-lightMuted dark:text-darkMuted"></p>
+          </div>
+        </div>
+
+        <!-- Technical Challenges -->
+        <div class="rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/60 dark:bg-darkBg/60 p-4">
+          <h4
+            class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-lightCrimson dark:text-red-400 mb-2">
+            <i data-lucide="wrench" class="h-4 w-4"></i>
+            <span data-i18n="modal.challengesLabel">Retos Técnicos y Soluciones</span>
+          </h4>
+          <ul id="modal-challenges"
+            class="space-y-2 text-sm leading-relaxed text-lightMuted dark:text-darkMuted list-disc list-inside"></ul>
+        </div>
+
+        <!-- Technologies -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-lightMuted dark:text-darkMuted mb-2.5"
+            data-i18n="modal.techLabel">
+            Tecnologías y Metodologías
+          </h4>
+          <div id="modal-tech" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certificate Preview Modal -->
+  <div id="cert-modal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
+    role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" aria-hidden="true">
+    <div
+      class="modal-panel relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 sm:p-7 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-lightBorder dark:border-darkBorder pb-4">
+        <div>
+          <span id="cert-modal-issuer"
+            class="font-mono text-xs font-medium text-lightAccent dark:text-darkAccent"></span>
+          <h3 id="cert-modal-title" class="mt-1 text-lg sm:text-xl font-bold text-lightText dark:text-darkText"></h3>
+        </div>
+        <button type="button" id="cert-modal-close-btn"
+          class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg text-lightMuted dark:text-darkMuted hover:border-lightAccent dark:hover:border-darkAccent hover:text-lightText dark:hover:text-darkText transition-colors"
+          aria-label="Cerrar certificado">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <div
+        class="mt-5 overflow-hidden rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-2">
+        <img id="cert-modal-img" src="" alt="" class="mx-auto max-h-[70vh] w-full rounded-lg object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Visual Toast for Copy Email -->
+  <div id="copy-toast" role="status" aria-live="polite"
+    class="toast-banner fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-3 text-sm font-medium text-lightText dark:text-darkText shadow-xl">
+    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-500">
+      <i data-lucide="check" class="h-4 w-4"></i>
+    </span>
+    <span id="toast-message" data-i18n="contact.toastCopied">Correo copiado al portapapeles</span>
+  </div>
+
+  <!-- Main Script -->
+  <script src="script.js"></script>
+</body>
+
+</html>

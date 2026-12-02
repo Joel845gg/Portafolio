@@ -1,0 +1,464 @@
+/* ==========================================================================
+   Portfolio - Joel Taipicaña
+   Theme: Slate & Crimson Tech
+   Structure:
+     1. Theme Tokens (Light / Dark)
+     2. Base Styles & Custom Scrollbars
+     3. Background & Visual Utilities
+     4. Navigation & Interactive Components
+     5. Boot Intro Curtain & Hero Choreography
+     6. Scroll Reveal & Project Filtering
+     7. Modals, Mobile Drawer & Toast
+     8. Keyframes
+     9. Reduced Motion Accessibility
+   ========================================================================== */
+
+/* 1. Theme Tokens (Light / Dark)
+   -------------------------------------------------------------------------- */
+:root {
+  --bg-primary: #f8fafc;
+  --bg-card: #ffffff;
+  --border-color: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent-primary: #1e40af;
+  --accent-secondary: #b91c1c;
+  --grid-line: rgba(15, 23, 42, 0.04);
+  --glow-color: rgba(30, 64, 175, 0.08);
+  --scrollbar-track: #f1f5f9;
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-thumb-hover: #94a3b8;
+}
+
+html.dark {
+  --bg-primary: #0b1120;
+  --bg-card: #111827;
+  --border-color: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --accent-primary: #38bdf8;
+  --accent-secondary: #dc2626;
+  --grid-line: rgba(148, 163, 184, 0.05);
+  --glow-color: rgba(56, 189, 248, 0.12);
+  --scrollbar-track: #0b1120;
+  --scrollbar-thumb: #1e293b;
+  --scrollbar-thumb-hover: #334155;
+}
+
+/* 2. Base Styles & Custom Scrollbars
+   -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+::selection {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+html.dark ::selection {
+  color: #0b1120;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+  border: 2px solid var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* 3. Background & Visual Utilities
+   -------------------------------------------------------------------------- */
+.tech-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.hero-radial-glow {
+  background: radial-gradient(circle at 65% 35%, var(--glow-color) 0%, transparent 60%);
+}
+
+.hero-spotlight {
+  --spot-x: 65%;
+  --spot-y: 35%;
+  background: radial-gradient(
+    520px circle at var(--spot-x) var(--spot-y),
+    var(--glow-color),
+    transparent 65%
+  );
+  transition: opacity 0.3s ease;
+}
+
+/* 4. Navigation & Interactive Components
+   -------------------------------------------------------------------------- */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-primary);
+  border-radius: 9999px;
+  transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.interactive-card {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    background-color 0.3s ease;
+}
+
+.interactive-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-primary);
+  box-shadow: 0 14px 30px -12px rgba(2, 6, 23, 0.25);
+}
+
+html.dark .interactive-card:hover {
+  box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(56, 189, 248, 0.18);
+}
+
+.btn-primary-crimson {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary-crimson:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -8px rgba(220, 38, 38, 0.55);
+}
+
+.btn-primary-crimson:active {
+  transform: translateY(0);
+}
+
+.profile-ring {
+  position: relative;
+}
+
+.profile-ring::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 140deg,
+    var(--accent-primary),
+    transparent 40%,
+    var(--accent-secondary) 70%,
+    var(--accent-primary)
+  );
+  opacity: 0.75;
+  z-index: 0;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.profile-ring:hover::before {
+  transform: rotate(35deg);
+  opacity: 1;
+}
+
+.timeline-dot {
+  box-shadow: 0 0 0 4px var(--bg-primary);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.timeline-item:hover .timeline-dot {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 4px var(--bg-primary), 0 0 0 7px rgba(56, 189, 248, 0.22);
+}
+
+/* 5. Boot Intro Curtain & Hero Choreography
+   -------------------------------------------------------------------------- */
+html.intro-pending body {
+  overflow: hidden;
+}
+
+html.intro-pending .header-enter,
+html.intro-pending .hero-glow-enter,
+html.intro-pending .hero-enter,
+html.intro-pending .hero-avatar-enter {
+  animation: none !important;
+  opacity: 0;
+}
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-primary);
+  transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.45s ease;
+}
+
+.intro-overlay.is-leaving {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.intro-overlay.is-done {
+  display: none;
+}
+
+.intro-ring-path {
+  stroke-dasharray: 264;
+  stroke-dashoffset: 264;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  animation: ringDraw 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+
+.intro-monogram {
+  animation: monogramPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.intro-progress-fill {
+  transform-origin: left center;
+  animation: introBarFill 0.88s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.intro-cursor {
+  animation: blinkCursor 0.8s steps(1) infinite;
+}
+
+.header-enter {
+  animation: headerEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-glow-enter {
+  animation: glowFadeIn 0.9s ease-out both;
+}
+
+.hero-enter {
+  animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-avatar-enter {
+  animation: heroAvatarIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.hero-delay-1 { animation-delay: 0.08s; }
+.hero-delay-2 { animation-delay: 0.16s; }
+.hero-delay-3 { animation-delay: 0.24s; }
+.hero-delay-4 { animation-delay: 0.32s; }
+.hero-delay-5 { animation-delay: 0.4s; }
+
+/* 6. Scroll Reveal & Project Filtering
+   -------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-card {
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.project-card.is-hidden {
+  display: none;
+}
+
+.project-card.fade-in {
+  animation: cardFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 7. Modals, Mobile Drawer & Toast
+   -------------------------------------------------------------------------- */
+.modal-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-panel {
+  opacity: 0;
+  transform: scale(0.96) translateY(12px);
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-backdrop.is-open .modal-panel {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.mobile-menu {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.mobile-menu.is-open {
+  max-height: 460px;
+  opacity: 1;
+}
+
+.toast-banner {
+  transform: translateY(16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+
+.toast-banner.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* 8. Keyframes
+   -------------------------------------------------------------------------- */
+@keyframes ringDraw {
+  from { stroke-dashoffset: 264; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes monogramPop {
+  from {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes introBarFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes blinkCursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes headerEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroAvatarIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes glowFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 9. Reduced Motion Accessibility
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .intro-overlay {
+    display: none !important;
+  }
+}
